@@ -19,6 +19,7 @@
         name: 
           - nfs-common
           - docker.io
+          - docker-compose-v2
           - gpg
           - curl
         state: present
@@ -96,19 +97,19 @@
     #   tags: [nvidia]
 
     # Docker and llm setup tasks
-    - name: Create Docker CLI plugins directory
-      file:
-        path: /root/.docker/cli-plugins
-        state: directory
-        mode: '0755'
-      tags: [docker]
+    # - name: Create Docker CLI plugins directory
+    #   file:
+    #     path: /root/.docker/cli-plugins
+    #     state: directory
+    #     mode: '0755'
+    #   tags: [docker]
 
-    - name: Download Docker Compose
-      get_url:
-        url: "https://github.com/docker/compose/releases/download/v2.3.3/docker-compose-linux-x86_64"
-        dest: /root/.docker/cli-plugins/docker-compose
-        mode: '0755'
-      tags: [docker]
+    # - name: Download Docker Compose
+    #   get_url:
+    #     url: "https://github.com/docker/compose/releases/download/v2.3.3/docker-compose-linux-x86_64"
+    #     dest: /root/.docker/cli-plugins/docker-compose
+    #     mode: '0755'
+    #   tags: [docker]
 
     - name: Create Docker Compose directory
       file:
