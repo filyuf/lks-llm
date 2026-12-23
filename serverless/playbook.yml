@@ -145,6 +145,12 @@
         enabled: yes
       tags: [docker]
 
+    - name: Remove old manual docker-compose binary
+      file:
+        path: /root/.docker/cli-plugins/docker-compose
+        state: absent
+      tags: [docker]
+
     - name: Run Docker Compose
       command: docker compose up -d
       args:
